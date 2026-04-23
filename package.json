@@ -1,0 +1,20 @@
+{
+    "name": "render-keepalive-cron",
+    "version": "1.0.0",
+    "description": "Cron ping job to keep a free-tier backend awake",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js"
+    },
+    "keywords": [
+        "cron",
+        "render",
+        "keepalive",
+        "uptime"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "dotenv": "^16.4.5",
+        "node-cron": "^3.0.3"
+    }
+}
