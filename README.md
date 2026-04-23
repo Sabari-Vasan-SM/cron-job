@@ -3,6 +3,14 @@
 This project sends a request to your backend URL on a fixed schedule.
 It is useful for reducing cold starts on free-tier services.
 
+## Features
+
+- Cron-based keepalive pings
+- Retry support for transient failures
+- Configurable success status range
+- Runtime stats and success-rate logging
+- Graceful shutdown on SIGINT/SIGTERM
+
 ## 1) Install dependencies
 
 ```bash
@@ -17,6 +25,12 @@ Copy `.env.example` to `.env` and edit values:
 TARGET_URL=https://your-app.onrender.com/health
 CRON_SCHEDULE=*/10 * * * *
 REQUEST_TIMEOUT_MS=10000
+CRON_TIMEZONE=UTC
+MAX_RETRIES=2
+RETRY_DELAY_MS=2000
+STATS_EVERY_RUNS=6
+SUCCESS_STATUS_MIN=200
+SUCCESS_STATUS_MAX=399
 USER_AGENT=render-keepalive-cron/1.0
 ```
 
